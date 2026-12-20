@@ -1,34 +1,23 @@
-# lofi-code
+# loficode
 
-loficode is my blog. It's built with a custom static site generator in Go. It uses [templ](https://templ.guide/) and [htmx](https://htmx.org/) via AWS Lambda and API Gateway for progressive enhancement. It serves pre-built static assets from S3 through CloudFront.
----
+[Read the blog](https://loficode.com) · [Why I rebuilt it in Go](https://loficode.com/posts/go-htmx-blog.html)
 
-## Getting Started
+Most visits to my blog are reads. I moved the work of rendering posts to publish time so opening an article only requires a static file.
 
-### Local Development
+## How a post reaches the reader
 
-Run the development loop using:
-```bash
-make dev
-```
+1. The [generator](cmd/generate) renders [Markdown posts](cms/_posts) with Go and templ. The output goes into `public/`.
+2. S3 stores the generated files. CloudFront serves them to readers.
+3. For interactive features, htmx makes requests through API Gateway to Lambda. The article itself can load independently.
 
----
+![Infrastructure diagram for loficode](infra.png)
 
-## Deployment
+## Local development
 
-Deployment is triggered by a GitHub action, which uses Makefile which ultimately invokes Docker to build and AWS CLI + Cloudformation to actually deploy lambda, api gateway, s3, and cloudfront.
+Use Go 1.25 or newer, Node.js with npm, Make, and `entr`. Run `npm ci` once. For features that use DynamoDB, start the local instance with `make up` using Docker Compose.
 
-To trigger a full deployment manually:
-```bash
-make deploy
-```
+Run `npm run watch` in one terminal to build the frontend assets. In another, run `make dev` to generate pages and serve them locally. Use `make down` to stop the local database.
 
-Otherwise, just create a Release in GitHub.
+## Publishing
 
----
-
-## Infrastructure Diagram
-
-Below is the architecture diagram for the lofi-code stack:
-
-![Infrastructure Diagram](./infra.png)
+Publishing a GitHub release runs the [deployment workflow](.github/workflows/deploy.yml). The [Makefile](Makefile) handles the production build and deployment. Running `make deploy` manually also changes the deployed site and requires AWS access.
