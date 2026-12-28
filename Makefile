@@ -44,7 +44,7 @@ build-generator: ## Build the generator Docker image
 	@echo "Binary extracted as ./generate"
 
 build-lambda: ## Build the Lambda Docker image
-	@docker build -t loficode-api -f Dockerfile.lambda .
+	@BUILDX_NO_DEFAULT_ATTESTATIONS=1 docker build --platform linux/amd64 -t loficode-api -f Dockerfile.lambda .
 
 login-ecr: ## Log in to Amazon ECR
 	@aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 812100404712.dkr.ecr.us-east-1.amazonaws.com/blog-api
