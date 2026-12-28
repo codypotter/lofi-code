@@ -87,6 +87,11 @@
   margin: 1.5rem 0;
 }
 
+.prose img[src$="#large"] {
+  width: 480px;
+  height: auto;
+}
+
 .prose code {
   font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
   font-size: 0.85em;
