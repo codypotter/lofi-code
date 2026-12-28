@@ -1,7 +1,7 @@
 ---
 title: I Thought 256 GB Would Be Enough
 slug: 256-gb-mac-mini
-summary: 256 GB seemed like plenty of storage for a Mac mini. Then I started using it as a development workstation and a CI runner. Eventually I moved Colima to an external SSD.
+summary: 256 GB seemed like plenty of room for my side projects. Then I set up a CI runner on my Mac mini. Eventually I moved Colima to an external SSD.
 date: 2026-12-27T19:35:00.000Z
 openGraphImage: https://loficode.com/media/256-gb-mac-mini-16-9.png
 tags:
@@ -10,11 +10,11 @@ tags:
   - docker
   - programming
 ---
-I bought an M4 Mac mini back in 2025 when it was cheap. I opted for the base model with 256 GB of storage. 
+I bought an M4 Mac mini back in 2025 when it was cheap. I opted for the base model with 256 GB of storage.
 
-I write software for a living. How much space could a bunch of text files possibly take up?
+I use it to work on this blog and other side projects. How much space could a bunch of text files possibly take up?
 
-I use the Mac mini as my development workstation, but it's also a CI runner, which means that even when I'm not sitting in front of it, its downloading dependencies and building software.
+I recently set up a GitHub Actions runner on the mini for one of those other projects. One of the nice things about hosting my own CI runner is that I can continue to run out of disk space even when I'm not using my computer.
 
 ## Where the hell is all my storage going?
 
@@ -58,7 +58,7 @@ colima ssh -- sudo fstrim -a
 
 ## Didn't I just fucking do this?
 
-The cleanup script worked. Unfortunately, a fair amount of the stuff I was deleting was stuff I'd need again the next time I sat down to work.
+The cleanup script worked. Unfortunately, a fair amount of the stuff I was deleting was stuff I'd need again the next time I sat down to write some code.
 
 And a CI job could beat me to it.
 
